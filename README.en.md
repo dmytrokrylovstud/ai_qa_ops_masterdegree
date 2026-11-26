@@ -18,17 +18,25 @@
 
 ## Abstract
 
-AI QA Ops is a prototype platform that automatically generates, executes and
-maintains test suites for REST APIs. Unlike tools that rely on the formal
-specification alone, the platform combines three kinds of documentation: a
-formal OpenAPI / Swagger specification, a semi-formal Postman collection and
-unstructured text (Markdown, README). Deterministic schema analysis is
-complemented by extraction of business rules with a large language model (LLM).
-Every extracted rule must pass a grounding check: a verbatim quote, a field that
-exists in the endpoint, and a condition that can be evaluated safely.
+This thesis is devoted to the development of an intelligent platform using AI QA
+Ops for testing REST APIs. A hybrid approach was implemented that performs
+deterministic analysis of OpenAPI, Swagger, and Postman collections and combines
+the extraction of business rules from unstructured text using language models
+into an intermediate API representation. Positive, negative, and
+context-dependent scenarios are generated along with a dependency graph between
+operations. These scenarios are executed using a multi-level oracle and generate
+defect reports with references to the corresponding documentation sections. A
+method for partial test recovery was developed based on semantic differences
+that compare versions of the software interface. The prototype was built using
+technologies such as Python, FastAPI, MongoDB, Vue3, and GitHub Actions. An
+experiment was conducted on two test suites, to which 19 defects were
+specifically added. The experiment showed that the platform detects 92–100% of
+defects, while Schemathesis detected 0–42% and the manual regression suite
+detected 14–17%. Partial regeneration made it possible to maintain the quality
+of full generation and reduce language model costs by 64%.
 
-The prototype was developed as part of a master's thesis at the Department of
-ІПСіТ, V. N. Karazin Kharkiv National University.
+Keywords: API TESTING, REST API, OPENAPI, LARGE LANGUAGE MODEL, TEST CASE
+GENERATION, PROMPT ENGINEERING, DOCUMENTATION, REGRESSION TESTING, CI/CD
 
 ## Contents
 
