@@ -2,7 +2,7 @@
 
 # AI QA Ops
 
-**An Intelligent Platform for REST API Testing Based on Documentation Analysis**
+**Documentation Analysis Methods for Automated API Testing**
 
 [Українська](README.md) | English
 
