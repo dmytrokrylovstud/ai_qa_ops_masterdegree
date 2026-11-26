@@ -1,0 +1,224 @@
+@use 'variables' as v;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: v.$color-bg;
+  color: v.$color-text;
+  font-family: v.$font-family;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: v.$spacing-8 v.$spacing-4 4rem;
+}
+
+code,
+.mono {
+  font-family: v.$font-family-mono;
+  font-size: 0.85em;
+}
+
+a {
+  color: v.$color-primary;
+}
+
+::selection {
+  background: v.$color-primary-soft;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: v.$color-primary-soft;
+  color: v.$color-primary-dark;
+  white-space: nowrap;
+
+  @each $name, $color in v.$category-colors {
+    &--#{$name} {
+      background: color-mix(in srgb, #{$color} 12%, white);
+      color: $color;
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$spacing-2;
+  border: none;
+  border-radius: v.$radius-sm;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: v.$color-primary;
+  color: white;
+  transition: background 0.15s ease, transform 0.05s ease;
+
+  &:hover:not(:disabled) {
+    background: v.$color-primary-dark;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    background: v.$color-surface;
+    color: v.$color-text;
+    border: 1px solid v.$color-border;
+
+    &:hover:not(:disabled) {
+      background: v.$color-bg;
+    }
+  }
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.field {
+  display: block;
+  margin-bottom: v.$spacing-4;
+
+  &__label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: v.$color-text;
+    margin-bottom: v.$spacing-2;
+  }
+
+  &__hint {
+    font-size: 0.78rem;
+    color: v.$color-text-muted;
+    margin-top: v.$spacing-1;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    background: v.$color-surface;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: v.$color-text;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: v.$color-primary;
+      box-shadow: 0 0 0 3px v.$color-primary-soft;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 140px;
+    font-family: v.$font-family-mono;
+    font-size: 0.8rem;
+  }
+}
+
+.defect-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: v.$radius-sm;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  background: #6b7280;
+
+  @each $name, $color in v.$defect-colors {
+    &--#{$name} {
+      background: $color;
+    }
+  }
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: v.$spacing-3;
+  margin-bottom: v.$spacing-4;
+}
+
+.metric {
+  padding: v.$spacing-3;
+  border-radius: v.$radius-md;
+  background: v.$color-bg;
+
+  &__value {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    color: v.$color-text-muted;
+  }
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-bottom: v.$spacing-4;
+
+  th,
+  td {
+    text-align: left;
+    padding: v.$spacing-2;
+    border-bottom: 1px solid v.$color-border;
+    vertical-align: top;
+  }
+
+  th {
+    color: v.$color-text-muted;
+    font-weight: 600;
+  }
+}
+
+.inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$spacing-3;
+  align-items: center;
+  margin-bottom: v.$spacing-4;
+}

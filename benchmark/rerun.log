@@ -1,0 +1,5 @@
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r1.json: DDR=41.7% detected=['B1', 'B2', 'B3', 'B5', 'B6'] FP=0 ops=100.0 line=64.8 t=12.02
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r1.json: DDR=0.0% detected=[] FP=3 ops=100.0 line=46.4 t=7.64
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r2.json: DDR=25.0% detected=['B2', 'B5', 'B6'] FP=0 ops=100.0 line=64.5 t=11.41
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r2.json: DDR=0.0% detected=[] FP=5 ops=100.0 line=53.0 t=7.87
+RERUN_DONE

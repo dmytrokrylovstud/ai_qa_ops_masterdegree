@@ -1,0 +1,118 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "tests": 73,
+ "requests": 88,
+ "analysis_s": 0.02,
+ "generation_s": 11.29,
+ "execution_s": 0.1,
+ "total_s": 11.41,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 12670,
+  "completion_tokens": 7964,
+  "total_tokens": 20634,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 31,
+  "text": 2
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "passed": 58,
+  "test_issue": 12,
+  "D3": 1,
+  "D4": 1,
+  "D1": 1
+ },
+ "test_categories": {
+  "happy_path": 16,
+  "missing_field": 10,
+  "invalid_type": 14,
+  "boundary": 17,
+  "enum": 4,
+  "not_found": 10,
+  "format": 1,
+  "business_rule": 1
+ },
+ "test_origins": {
+  "llm_legacy": 73
+ },
+ "detected": [
+  "B2",
+  "B5",
+  "B6"
+ ],
+ "ddr": 25.0,
+ "reports": 3,
+ "tp_reports": 3,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /users: Некоректний формат email",
+   "class": "D3",
+   "seqs": [
+    "14",
+    "76"
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [
+    "B5",
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: Конфлікт при створенні користувача з існуючим username",
+   "class": "D4",
+   "seqs": [
+    "17",
+    "77"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 GET /products: Негативний сценарій: некоректне значення category",
+   "class": "D1",
+   "seqs": [
+    "63",
+    "87"
+   ],
+   "triggered": [
+    "B2"
+   ],
+   "credited": [
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 53.3,
+  "status_code_coverage": 62.8,
+  "status_class_coverage": 67.9,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 64.5,
+ "server_requests": 89
+}

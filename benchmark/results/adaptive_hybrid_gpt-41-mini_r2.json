@@ -1,0 +1,392 @@
+{
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "mode": "hybrid",
+ "v1": {
+  "tests": 136,
+  "llm": {
+   "calls": 20,
+   "prompt_tokens": 30617,
+   "completion_tokens": 8253,
+   "total_tokens": 38870,
+   "errors": 0
+  }
+ },
+ "partial": {
+  "analysis_s": 3.9,
+  "regeneration_s": 6.31,
+  "total_s": 10.21,
+  "llm": {
+   "calls": 8,
+   "prompt_tokens": 12842,
+   "completion_tokens": 2020,
+   "total_tokens": 14862,
+   "errors": 0
+  },
+  "report": {
+   "total_tests": 136,
+   "affected": 128,
+   "kept": 8,
+   "patched": 115,
+   "archived": 4,
+   "regenerated": 23,
+   "new": 3,
+   "k_save": 0.904,
+   "seconds": 6.31,
+   "llm_usage": {
+    "calls": 8,
+    "prompt_tokens": 12842,
+    "completion_tokens": 2020,
+    "total_tokens": 14862,
+    "errors": 0
+   }
+  },
+  "changes": {
+   "changes": [
+    {
+     "kind": "removed",
+     "element": "endpoint",
+     "key": "GET /orders",
+     "endpoint": "GET /orders",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "added",
+     "element": "endpoint",
+     "key": "POST /orders/{orderId}/cancel",
+     "endpoint": "POST /orders/{orderId}/cancel",
+     "old_key": "",
+     "breaking": false,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "GET /products#resp:200",
+     "endpoint": "GET /products",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "param",
+     "key": "GET /products#query.limit",
+     "endpoint": "GET /products",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "renamed",
+     "element": "body",
+     "key": "POST /products#body.quantity_in_stock",
+     "endpoint": "POST /products",
+     "old_key": "POST /products#body.stock",
+     "breaking": true,
+     "detail": "body.stock → body.quantity_in_stock"
+    },
+    {
+     "kind": "added",
+     "element": "body",
+     "key": "POST /products#body.description",
+     "endpoint": "POST /products",
+     "old_key": "",
+     "breaking": false,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "POST /products#resp:201",
+     "endpoint": "POST /products",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "GET /products/{productId}#resp:200",
+     "endpoint": "GET /products/{productId}",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "renamed",
+     "element": "body",
+     "key": "PUT /products/{productId}#body.quantity_in_stock",
+     "endpoint": "PUT /products/{productId}",
+     "old_key": "PUT /products/{productId}#body.stock",
+     "breaking": true,
+     "detail": "body.stock → body.quantity_in_stock"
+    },
+    {
+     "kind": "added",
+     "element": "body",
+     "key": "PUT /products/{productId}#body.description",
+     "endpoint": "PUT /products/{productId}",
+     "old_key": "",
+     "breaking": false,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "PUT /products/{productId}#resp:200",
+     "endpoint": "PUT /products/{productId}",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "rule",
+     "key": "POST /users#rule:0e3ca898ac",
+     "endpoint": "POST /users",
+     "old_key": "POST /users#rule:1c34187ac8",
+     "breaking": true,
+     "detail": "body.age: {'min': 13, 'max': None, 'type': 'integer'} → {'min': 13, 'max': None, 'type': 'integer'}"
+    },
+    {
+     "kind": "added",
+     "element": "body",
+     "key": "POST /users#body.country",
+     "endpoint": "POST /users",
+     "old_key": "",
+     "breaking": true,
+     "detail": "обов'язкове"
+    },
+    {
+     "kind": "added",
+     "element": "rule",
+     "key": "POST /users#rule:3d3166757b",
+     "endpoint": "POST /users",
+     "old_key": "",
+     "breaking": false,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "POST /users#resp:201",
+     "endpoint": "POST /users",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "modified",
+     "element": "response",
+     "key": "GET /users/{userId}#resp:200",
+     "endpoint": "GET /users/{userId}",
+     "old_key": "",
+     "breaking": true,
+     "detail": ""
+    },
+    {
+     "kind": "removed",
+     "element": "rule",
+     "key": "POST /orders#rule:9bdda830be",
+     "endpoint": "POST /orders",
+     "old_key": "",
+     "breaking": false,
+     "detail": ""
+    }
+   ],
+   "breaking": 12,
+   "total": 17
+  },
+  "bugs_none": {
+   "tests": 145,
+   "passed": 138,
+   "false_failures": 7,
+   "blocked": 1,
+   "defect_reports": 0,
+   "detected": [],
+   "ddr": 0.0,
+   "fp_reports": 0,
+   "new_ops_covered": [
+    "/orders/{orderId}/cancel"
+   ],
+   "country_sent": true,
+   "description_sent": true,
+   "coverage": {
+    "path_coverage": 100.0,
+    "operation_coverage": 100.0,
+    "parameter_coverage": 100.0,
+    "parameter_value_coverage": 54.5,
+    "status_code_coverage": 82.2,
+    "status_class_coverage": 100.0,
+    "operations_total": 14,
+    "operations_covered": 14
+   }
+  },
+  "bugs_all": {
+   "tests": 145,
+   "passed": 119,
+   "false_failures": null,
+   "blocked": 1,
+   "defect_reports": 12,
+   "detected": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B11",
+    "B12"
+   ],
+   "ddr": 91.7,
+   "fp_reports": 0,
+   "new_ops_covered": [
+    "/orders/{orderId}/cancel"
+   ],
+   "country_sent": true,
+   "description_sent": true,
+   "coverage": {
+    "path_coverage": 100.0,
+    "operation_coverage": 100.0,
+    "parameter_coverage": 100.0,
+    "parameter_value_coverage": 54.5,
+    "status_code_coverage": 77.8,
+    "status_class_coverage": 100.0,
+    "operations_total": 14,
+    "operations_covered": 14
+   }
+  }
+ },
+ "full": {
+  "total_s": 11.51,
+  "llm": {
+   "calls": 21,
+   "prompt_tokens": 32998,
+   "completion_tokens": 7378,
+   "total_tokens": 40376,
+   "errors": 0
+  },
+  "tests": 137,
+  "bugs_none": {
+   "tests": 137,
+   "passed": 130,
+   "false_failures": 7,
+   "blocked": 0,
+   "defect_reports": 0,
+   "detected": [],
+   "ddr": 0.0,
+   "fp_reports": 0,
+   "new_ops_covered": [
+    "/orders/{orderId}/cancel"
+   ],
+   "country_sent": true,
+   "description_sent": true,
+   "coverage": {
+    "path_coverage": 100.0,
+    "operation_coverage": 100.0,
+    "parameter_coverage": 100.0,
+    "parameter_value_coverage": 45.5,
+    "status_code_coverage": 82.2,
+    "status_class_coverage": 100.0,
+    "operations_total": 14,
+    "operations_covered": 14
+   }
+  },
+  "bugs_all": {
+   "tests": 137,
+   "passed": 111,
+   "false_failures": null,
+   "blocked": 0,
+   "defect_reports": 12,
+   "detected": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B11",
+    "B12"
+   ],
+   "ddr": 91.7,
+   "fp_reports": 0,
+   "new_ops_covered": [
+    "/orders/{orderId}/cancel"
+   ],
+   "country_sent": true,
+   "description_sent": true,
+   "coverage": {
+    "path_coverage": 100.0,
+    "operation_coverage": 100.0,
+    "parameter_coverage": 100.0,
+    "parameter_value_coverage": 45.5,
+    "status_code_coverage": 77.8,
+    "status_class_coverage": 100.0,
+    "operations_total": 14,
+    "operations_covered": 14
+   }
+  }
+ },
+ "none": {
+  "bugs_none": {
+   "tests": 136,
+   "passed": 76,
+   "false_failures": 60,
+   "blocked": 45,
+   "defect_reports": 5,
+   "detected": [],
+   "ddr": 0.0,
+   "fp_reports": 5,
+   "new_ops_covered": [],
+   "country_sent": false,
+   "description_sent": false,
+   "coverage": {
+    "path_coverage": 30.0,
+    "operation_coverage": 42.9,
+    "parameter_coverage": 46.9,
+    "parameter_value_coverage": 63.6,
+    "status_code_coverage": 28.9,
+    "status_class_coverage": 39.3,
+    "operations_total": 14,
+    "operations_covered": 6
+   }
+  },
+  "bugs_all": {
+   "tests": 136,
+   "passed": 68,
+   "false_failures": null,
+   "blocked": 45,
+   "defect_reports": 10,
+   "detected": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "ddr": 33.3,
+   "fp_reports": 5,
+   "new_ops_covered": [],
+   "country_sent": false,
+   "description_sent": false,
+   "coverage": {
+    "path_coverage": 30.0,
+    "operation_coverage": 42.9,
+    "parameter_coverage": 46.9,
+    "parameter_value_coverage": 63.6,
+    "status_code_coverage": 28.9,
+    "status_class_coverage": 39.3,
+    "operations_total": 14,
+    "operations_covered": 6
+   }
+  }
+ }
+}

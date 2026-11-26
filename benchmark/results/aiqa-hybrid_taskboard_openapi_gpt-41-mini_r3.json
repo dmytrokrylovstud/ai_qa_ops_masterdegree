@@ -1,0 +1,218 @@
+{
+ "tool": "aiqa-hybrid",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 3,
+ "model": "gpt-4.1-mini",
+ "tests": 75,
+ "requests": 190,
+ "analysis_s": 4.15,
+ "generation_s": 7.57,
+ "execution_s": 0.16,
+ "total_s": 11.88,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 20525,
+  "completion_tokens": 5928,
+  "total_tokens": 26453,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 14,
+  "text": 10
+ },
+ "rule_coverage": 92.9,
+ "outcomes": {
+  "passed": 60,
+  "D4": 4,
+  "D1": 3,
+  "review": 3,
+  "D5": 1,
+  "test_issue": 2,
+  "D2": 2
+ },
+ "test_categories": {
+  "happy_path": 13,
+  "missing_field": 4,
+  "boundary": 20,
+  "format": 2,
+  "business_rule": 6,
+  "invalid_type": 14,
+  "enum": 1,
+  "not_found": 8,
+  "state": 7
+ },
+ "test_origins": {
+  "deterministic": 52,
+  "llm": 23
+ },
+ "detected": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "T6",
+  "T7"
+ ],
+ "ddr": 100.0,
+ "reports": 7,
+ "tp_reports": 7,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D4 POST /projects: body.key: довжина 6 (поза межею max)",
+   "class": "D4",
+   "seqs": [
+    "163",
+    "8"
+   ],
+   "triggered": [
+    "T1"
+   ],
+   "credited": [
+    "T1"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 POST /projects/{projectId}/tasks: body.priority: невірний тип",
+   "class": "D1",
+   "seqs": [
+    "164",
+    "165",
+    "37",
+    "38"
+   ],
+   "triggered": [
+    "T2"
+   ],
+   "credited": [
+    "T2"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /projects/{projectId}/tasks: Створення задачі зі статусом 'done' заборонено",
+   "class": "D4",
+   "seqs": [
+    "166",
+    "167",
+    "47",
+    "48"
+   ],
+   "triggered": [
+    "T4"
+   ],
+   "credited": [
+    "T4"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 DELETE /tasks/{taskId}: DELETE /tasks/{taskId}: ресурс недоступний після видалення",
+   "class": "D5",
+   "seqs": [
+    "168",
+    "169",
+    "170",
+    "171",
+    "70",
+    "71",
+    "72",
+    "73"
+   ],
+   "triggered": [
+    "T6"
+   ],
+   "credited": [
+    "T6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 PATCH /tasks/{taskId}: Неможливо змінити статус done на todo (faff355119)",
+   "class": "D4",
+   "seqs": [
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183"
+   ],
+   "triggered": [
+    "T4",
+    "T5"
+   ],
+   "credited": [
+    "T4",
+    "T5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 GET /projects/{projectId}/tasks: GET /projects/{projectId}/tasks: статус з юнікодом",
+   "class": "D1",
+   "seqs": [
+    "134",
+    "135",
+    "136",
+    "137",
+    "184",
+    "185",
+    "186",
+    "187"
+   ],
+   "triggered": [
+    "T3"
+   ],
+   "credited": [
+    "T3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /projects/{projectId}/stats: GET /projects/{projectId}/stats: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "138",
+    "139",
+    "142",
+    "143",
+    "188",
+    "189",
+    "190",
+    "191"
+   ],
+   "triggered": [
+    "T7"
+   ],
+   "credited": [
+    "T7"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 84.6,
+  "status_class_coverage": 100.0,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 93.9,
+ "server_requests": 191
+}

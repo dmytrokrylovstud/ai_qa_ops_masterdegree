@@ -1,0 +1,118 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 4,
+ "model": "gpt-4.1-mini",
+ "tests": 76,
+ "requests": 93,
+ "analysis_s": 0.02,
+ "generation_s": 11.21,
+ "execution_s": 0.1,
+ "total_s": 11.32,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 12670,
+  "completion_tokens": 8396,
+  "total_tokens": 21066,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 31,
+  "text": 2
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "passed": 59,
+  "test_issue": 14,
+  "D3": 1,
+  "D4": 1,
+  "D1": 1
+ },
+ "test_categories": {
+  "happy_path": 16,
+  "missing_field": 12,
+  "invalid_type": 15,
+  "boundary": 20,
+  "enum": 2,
+  "format": 1,
+  "business_rule": 2,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 76
+ },
+ "detected": [
+  "B2",
+  "B5",
+  "B6"
+ ],
+ "ddr": 25.0,
+ "reports": 3,
+ "tp_reports": 3,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /users: Невірний формат email",
+   "class": "D3",
+   "seqs": [
+    "15",
+    "81"
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [
+    "B5",
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: Конфлікт при створенні користувача з існуючим username",
+   "class": "D4",
+   "seqs": [
+    "18",
+    "82"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 GET /products: Некоректне значення параметра category (не з enum)",
+   "class": "D1",
+   "seqs": [
+    "66",
+    "92"
+   ],
+   "triggered": [
+    "B2"
+   ],
+   "credited": [
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 53.3,
+  "status_code_coverage": 62.8,
+  "status_class_coverage": 67.9,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 64.5,
+ "server_requests": 94
+}

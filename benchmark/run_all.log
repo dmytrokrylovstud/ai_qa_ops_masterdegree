@@ -1,0 +1,63 @@
+manual_shoplite_openapi_na_r1.json: DDR=16.7% detected=['B5', 'B11'] FP=0 ops=100.0 line=73.5 t=0.47
+manual_taskboard_openapi_na_r1.json: DDR=14.3% detected=['T5'] FP=0 ops=100.0 line=75.1 t=0.39
+aiqa-hybrid_shoplite_openapi_gpt-41-mini_r1.json: DDR=100.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'] FP=0 ops=100.0 line=89.8 t=13.87
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r1.json: DDR=8.3% detected=['B2'] FP=0 ops=100.0 line=63.7 t=10.74
+schemathesis_shoplite_openapi_na_r1.json: DDR=41.7% detected=['B1', 'B3', 'B5', 'B6', 'B7'] FP=2 ops=100.0 line=76.5 t=6.83
+aiqa-hybrid_taskboard_openapi_gpt-41-mini_r1.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=93.9 t=13.17
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r1.json: DDR=0.0% detected=[] FP=0 ops=100.0 line=47.0 t=7.9
+schemathesis_taskboard_openapi_na_r1.json: DDR=0.0% detected=[] FP=6 ops=100.0 line=47.0 t=4.95
+aiqa-hybrid_taskboard_postman_gpt-41-mini_r1.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=91.7 t=10.16
+aiqa-hybrid_shoplite_openapi_gpt-41-mini_r2.json: DDR=91.7% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B11', 'B12'] FP=0 ops=100.0 line=89.0 t=12.51
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r2.json: DDR=16.7% detected=['B1', 'B2'] FP=0 ops=100.0 line=64.8 t=11.63
+schemathesis_shoplite_openapi_na_r2.json: DDR=41.7% detected=['B1', 'B3', 'B5', 'B6', 'B7'] FP=2 ops=100.0 line=77.0 t=11.04
+aiqa-hybrid_taskboard_openapi_gpt-41-mini_r2.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=93.9 t=11.66
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r2.json: DDR=0.0% detected=[] FP=4 ops=100.0 line=47.0 t=7.7
+schemathesis_taskboard_openapi_na_r2.json: DDR=0.0% detected=[] FP=6 ops=100.0 line=47.0 t=4.79
+aiqa-hybrid_taskboard_postman_gpt-41-mini_r2.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=90.6 t=9.55
+aiqa-hybrid_shoplite_openapi_gpt-41-mini_r3.json: DDR=100.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'] FP=1 ops=100.0 line=89.2 t=13.71
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r3.json: DDR=25.0% detected=['B2', 'B5', 'B6'] FP=0 ops=100.0 line=63.1 t=10.48
+schemathesis_shoplite_openapi_na_r3.json: DDR=41.7% detected=['B1', 'B3', 'B5', 'B6', 'B7'] FP=3 ops=100.0 line=77.9 t=8.41
+aiqa-hybrid_taskboard_openapi_gpt-41-mini_r3.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=93.9 t=11.88
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r3.json: DDR=0.0% detected=[] FP=1 ops=100.0 line=47.0 t=7.83
+schemathesis_taskboard_openapi_na_r3.json: DDR=0.0% detected=[] FP=6 ops=100.0 line=47.0 t=4.62
+aiqa-hybrid_taskboard_postman_gpt-41-mini_r3.json: DDR=71.4% detected=['T1', 'T2', 'T3', 'T6', 'T7'] FP=0 ops=100.0 line=88.4 t=10.12
+aiqa-hybrid_shoplite_openapi_gpt-41-mini_r4.json: DDR=91.7% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B11', 'B12'] FP=0 ops=100.0 line=88.7 t=12.55
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r4.json: DDR=25.0% detected=['B2', 'B5', 'B6'] FP=0 ops=100.0 line=64.5 t=11.32
+schemathesis_shoplite_openapi_na_r4.json: DDR=41.7% detected=['B1', 'B3', 'B5', 'B6', 'B7'] FP=2 ops=100.0 line=77.0 t=7.89
+aiqa-hybrid_taskboard_openapi_gpt-41-mini_r4.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=93.9 t=12.4
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r4.json: DDR=0.0% detected=[] FP=3 ops=100.0 line=51.4 t=7.18
+schemathesis_taskboard_openapi_na_r4.json: DDR=0.0% detected=[] FP=6 ops=100.0 line=47.0 t=4.64
+aiqa-hybrid_taskboard_postman_gpt-41-mini_r4.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=90.6 t=10.56
+aiqa-hybrid_shoplite_openapi_gpt-41-mini_r5.json: DDR=91.7% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B11', 'B12'] FP=0 ops=100.0 line=89.0 t=12.28
+aiqa-llm_only_shoplite_openapi_gpt-41-mini_r5.json: DDR=25.0% detected=['B2', 'B5', 'B6'] FP=0 ops=100.0 line=64.0 t=47.31
+schemathesis_shoplite_openapi_na_r5.json: DDR=41.7% detected=['B1', 'B3', 'B5', 'B6', 'B7'] FP=2 ops=100.0 line=76.5 t=8.91
+aiqa-hybrid_taskboard_openapi_gpt-41-mini_r5.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=93.9 t=12.21
+aiqa-llm_only_taskboard_openapi_gpt-41-mini_r5.json: DDR=0.0% detected=[] FP=2 ops=100.0 line=46.4 t=8.03
+schemathesis_taskboard_openapi_na_r5.json: DDR=0.0% detected=[] FP=6 ops=100.0 line=47.0 t=5.35
+aiqa-hybrid_taskboard_postman_gpt-41-mini_r5.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=90.6 t=10.73
+aiqa-deterministic_shoplite_openapi_na_r1.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=82.0 t=0.19
+aiqa-hybrid_shoplite_openapi_gpt-4o-mini_r1.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=83.4 t=18.46
+aiqa-hybrid_shoplite_openapi_gpt-54-mini_r1.json: DDR=100.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'] FP=0 ops=100.0 line=88.7 t=10.91
+aiqa-deterministic_taskboard_openapi_na_r1.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=0.05
+aiqa-hybrid_taskboard_openapi_gpt-4o-mini_r1.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=12.98
+aiqa-hybrid_taskboard_openapi_gpt-54-mini_r1.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=91.7 t=10.03
+aiqa-deterministic_taskboard_postman_na_r1.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=30.4 t=0.04
+{"v1": {"tests": 131, "llm": {"calls": 20, "prompt_tokens": 30479, "completion_tokens": 7299, "total_tokens": 37778, "errors": 0}}, "partial": {"total_s": 14.43, "llm": {"calls": 9, "prompt_tokens": 14176, "completion_tokens": 2665, "total_tokens": 16841, "errors": 0}, "report": {"total_tests": 131, "affected": 124, "kept": 7, "patched": 112, "archived": 4, "regenerated": 27, "new": 3, "k_save": 0.908, "seconds": 10.95, "llm_usage": {"calls": 9, "prompt_tokens": 14176, "completion_tokens": 2665, "total_tokens": 16841, "errors": 0}}}, "full": {"total_s": 14.51, "llm": {"calls": 21, "prompt_tokens": 33012, "completion_tokens": 8510, "total_tokens": 41522, "errors": 0}}, "none": {}}
+aiqa-deterministic_shoplite_openapi_na_r2.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=82.0 t=0.19
+aiqa-hybrid_shoplite_openapi_gpt-4o-mini_r2.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=83.4 t=15.42
+aiqa-hybrid_shoplite_openapi_gpt-54-mini_r2.json: DDR=100.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'] FP=0 ops=100.0 line=89.0 t=12.35
+aiqa-deterministic_taskboard_openapi_na_r2.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=0.05
+aiqa-hybrid_taskboard_openapi_gpt-4o-mini_r2.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=13.96
+aiqa-hybrid_taskboard_openapi_gpt-54-mini_r2.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=91.7 t=8.28
+aiqa-deterministic_taskboard_postman_na_r2.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=30.4 t=0.03
+{"v1": {"tests": 132, "llm": {"calls": 20, "prompt_tokens": 30483, "completion_tokens": 7726, "total_tokens": 38209, "errors": 0}}, "partial": {"total_s": 9.67, "llm": {"calls": 8, "prompt_tokens": 12843, "completion_tokens": 1897, "total_tokens": 14740, "errors": 0}, "report": {"total_tests": 132, "affected": 125, "kept": 7, "patched": 112, "archived": 4, "regenerated": 21, "new": 3, "k_save": 0.902, "seconds": 6.61, "llm_usage": {"calls": 8, "prompt_tokens": 12843, "completion_tokens": 1897, "total_tokens": 14740, "errors": 0}}}, "full": {"total_s": 12.32, "llm": {"calls": 21, "prompt_tokens": 33008, "completion_tokens": 7584, "total_tokens": 40592, "errors": 0}}, "none": {}}
+aiqa-deterministic_shoplite_openapi_na_r3.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=82.0 t=0.19
+aiqa-hybrid_shoplite_openapi_gpt-4o-mini_r3.json: DDR=75.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'] FP=0 ops=92.9 line=83.1 t=16.71
+aiqa-hybrid_shoplite_openapi_gpt-54-mini_r3.json: DDR=100.0% detected=['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12'] FP=0 ops=100.0 line=89.0 t=12.86
+aiqa-deterministic_taskboard_openapi_na_r3.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=0.05
+aiqa-hybrid_taskboard_openapi_gpt-4o-mini_r3.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=26.5 t=14.92
+aiqa-hybrid_taskboard_openapi_gpt-54-mini_r3.json: DDR=100.0% detected=['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] FP=0 ops=100.0 line=91.7 t=8.51
+aiqa-deterministic_taskboard_postman_na_r3.json: DDR=0.0% detected=[] FP=0 ops=11.1 line=30.4 t=0.04
+{"v1": {"tests": 137, "llm": {"calls": 20, "prompt_tokens": 30484, "completion_tokens": 8312, "total_tokens": 38796, "errors": 0}}, "partial": {"total_s": 5.34, "llm": {"calls": 7, "prompt_tokens": 11649, "completion_tokens": 1280, "total_tokens": 12929, "errors": 0}, "report": {"total_tests": 137, "affected": 128, "kept": 9, "patched": 119, "archived": 4, "regenerated": 14, "new": 3, "k_save": 0.934, "seconds": 2.43, "llm_usage": {"calls": 7, "prompt_tokens": 11649, "completion_tokens": 1280, "total_tokens": 12929, "errors": 0}}}, "full": {"total_s": 13.16, "llm": {"calls": 21, "prompt_tokens": 33009, "completion_tokens": 7552, "total_tokens": 40561, "errors": 0}}, "none": {}}
+{"v1": {"tests": 103, "llm": {"calls": 6, "prompt_tokens": 10289, "completion_tokens": 1171, "total_tokens": 11460, "errors": 0}}, "partial": {"total_s": 3.58, "llm": {"calls": 6, "prompt_tokens": 10277, "completion_tokens": 1023, "total_tokens": 11300, "errors": 0}, "report": {"total_tests": 103, "affected": 97, "kept": 6, "patched": 90, "archived": 2, "regenerated": 14, "new": 2, "k_save": 0.932, "seconds": 0.04, "llm_usage": {"calls": 6, "prompt_tokens": 10277, "completion_tokens": 1023, "total_tokens": 11300, "errors": 0}}}, "full": {"total_s": 3.36, "llm": {"calls": 7, "prompt_tokens": 12023, "completion_tokens": 1463, "total_tokens": 13486, "errors": 0}}, "none": {}}
+DONE

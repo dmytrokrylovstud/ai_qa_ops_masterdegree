@@ -1,0 +1,299 @@
+{
+ "info": {
+  "name": "TaskBoard",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Projects",
+   "item": [
+    {
+     "name": "Create project",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Core platform\", \"key\": \"CORE\"}"
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 201,
+       "body": "{\"id\": 1, \"name\": \"Core platform\", \"key\": \"CORE\"}"
+      }
+     ]
+    },
+    {
+     "name": "Get project",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/:projectId",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        ":projectId"
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 200,
+       "body": "{\"id\": 1, \"name\": \"Core platform\", \"key\": \"CORE\"}"
+      }
+     ]
+    },
+    {
+     "name": "Delete project",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/:projectId",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        ":projectId"
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 204,
+       "body": ""
+      }
+     ]
+    },
+    {
+     "name": "Project stats",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/:projectId/stats",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        ":projectId",
+        "stats"
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 200,
+       "body": "{\"total\": 3, \"done\": 1, \"open\": 2}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tasks",
+   "item": [
+    {
+     "name": "Create task",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/:projectId/tasks",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        ":projectId",
+        "tasks"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Write docs\", \"priority\": 2, \"due_date\": \"2030-05-01\"}"
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 201,
+       "body": "{\"id\": 3, \"project_id\": 1, \"title\": \"Write docs\", \"priority\": 2, \"status\": \"todo\", \"due_date\": \"2030-05-01\"}"
+      }
+     ]
+    },
+    {
+     "name": "List tasks",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/projects/:projectId/tasks",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "projects",
+        ":projectId",
+        "tasks"
+       ],
+       "query": [
+        {
+         "key": "status",
+         "value": "todo"
+        }
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 200,
+       "body": "{\"items\": [{\"id\": 3, \"project_id\": 1, \"title\": \"Write docs\", \"priority\": 2, \"status\": \"todo\", \"due_date\": \"2030-05-01\"}], \"total\": 1}"
+      }
+     ]
+    },
+    {
+     "name": "Get task",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/tasks/:taskId",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "tasks",
+        ":taskId"
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 200,
+       "body": "{\"id\": 3, \"project_id\": 1, \"title\": \"Write docs\", \"priority\": 2, \"status\": \"todo\", \"due_date\": \"2030-05-01\"}"
+      }
+     ]
+    },
+    {
+     "name": "Update task",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/tasks/:taskId",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "tasks",
+        ":taskId"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\"status\": \"in_progress\"}"
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 200,
+       "body": "{\"id\": 3, \"project_id\": 1, \"title\": \"Write docs\", \"priority\": 2, \"status\": \"in_progress\", \"due_date\": \"2030-05-01\"}"
+      }
+     ]
+    },
+    {
+     "name": "Delete task",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/tasks/:taskId",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "tasks",
+        ":taskId"
+       ]
+      }
+     },
+     "response": [
+      {
+       "name": "example",
+       "code": 204,
+       "body": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

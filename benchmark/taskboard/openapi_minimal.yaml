@@ -1,0 +1,146 @@
+openapi: 3.0.3
+info:
+  title: TaskBoard
+  version: 1.0.0
+  description: See docs/taskboard.md for the rules.
+servers:
+  - url: http://127.0.0.1:8102
+paths:
+  /projects:
+    post:
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, key]
+              properties:
+                name: {type: string}
+                key: {type: string}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        '400': {description: Bad request}
+        '409': {description: Conflict}
+  /projects/{projectId}:
+    parameters:
+      - {name: projectId, in: path, required: true, schema: {type: integer}}
+    get:
+      operationId: getProject
+      responses:
+        '200': {description: Project, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        '404': {description: Not found}
+    delete:
+      operationId: deleteProject
+      responses:
+        '204': {description: Deleted}
+        '404': {description: Not found}
+        '409': {description: Conflict}
+  /projects/{projectId}/tasks:
+    parameters:
+      - {name: projectId, in: path, required: true, schema: {type: integer}}
+    post:
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, priority]
+              properties:
+                title: {type: string}
+                priority: {type: integer}
+                status: {type: string}
+                due_date: {type: string}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/Task'}}}}
+        '400': {description: Bad request}
+        '404': {description: Not found}
+        '422': {description: Rule violated}
+    get:
+      operationId: listTasks
+      parameters:
+        - {name: status, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Tasks
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/Task'}}
+                  total: {type: integer}
+        '400': {description: Bad request}
+        '404': {description: Not found}
+  /projects/{projectId}/stats:
+    get:
+      operationId: projectStats
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200':
+          description: Statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total, done, open]
+                properties:
+                  total: {type: integer}
+                  done: {type: integer}
+                  open: {type: integer}
+        '404': {description: Not found}
+  /tasks/{taskId}:
+    parameters:
+      - {name: taskId, in: path, required: true, schema: {type: integer}}
+    get:
+      operationId: getTask
+      responses:
+        '200': {description: Task, content: {application/json: {schema: {$ref: '#/components/schemas/Task'}}}}
+        '404': {description: Not found}
+    patch:
+      operationId: updateTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                priority: {type: integer}
+                status: {type: string}
+      responses:
+        '200': {description: Updated, content: {application/json: {schema: {$ref: '#/components/schemas/Task'}}}}
+        '400': {description: Bad request}
+        '404': {description: Not found}
+        '409': {description: Conflict}
+        '422': {description: Rule violated}
+    delete:
+      operationId: deleteTask
+      responses:
+        '204': {description: Deleted}
+        '404': {description: Not found}
+components:
+  schemas:
+    Project:
+      type: object
+      required: [id, name, key]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        key: {type: string}
+    Task:
+      type: object
+      required: [id, project_id, title, priority, status]
+      properties:
+        id: {type: integer}
+        project_id: {type: integer}
+        title: {type: string}
+        priority: {type: integer}
+        status: {type: string}
+        due_date: {type: string, nullable: true}

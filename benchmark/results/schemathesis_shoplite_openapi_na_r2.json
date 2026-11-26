@@ -1,0 +1,236 @@
+{
+ "tool": "schemathesis",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 2,
+ "model": null,
+ "total_s": 11.04,
+ "generated_cases": 2341,
+ "unique_failures_reported": 11,
+ "exit_code": 1,
+ "detected": [
+  "B1",
+  "B3",
+  "B5",
+  "B6",
+  "B7"
+ ],
+ "ddr": 41.7,
+ "reports": 10,
+ "tp_reports": 4,
+ "fp_reports": 2,
+ "consequence_reports": 4,
+ "precision": 66.7,
+ "report_details": [
+  {
+   "key": "GET /products: API accepted schema-violating request",
+   "class": "D3",
+   "seqs": [
+    8
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "GET /products: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [
+    18,
+    382,
+    402,
+    403,
+    404,
+    416
+   ],
+   "triggered": [
+    "B1"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "GET /products: Server error",
+   "class": "D1",
+   "seqs": [
+    18,
+    382,
+    402,
+    403,
+    404,
+    416
+   ],
+   "triggered": [
+    "B1"
+   ],
+   "credited": [
+    "B1"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "GET /products: Response violates schema",
+   "class": "D2",
+   "seqs": [
+    369,
+    1174,
+    1188,
+    1190,
+    1191,
+    1199,
+    1286,
+    1288,
+    1321,
+    1418,
+    1444,
+    1445,
+    1450,
+    1451,
+    1453,
+    1457,
+    1640,
+    1643,
+    1721,
+    1969,
+    1974,
+    1980,
+    1983,
+    1986,
+    1989,
+    2048,
+    2256,
+    2257
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "POST /products: Response violates schema",
+   "class": "D2",
+   "seqs": [
+    80
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "POST /products: API accepted schema-violating request",
+   "class": "D3",
+   "seqs": [
+    80
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "POST /users: Response violates schema",
+   "class": "D2",
+   "seqs": [
+    200
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "POST /users: API accepted schema-violating request",
+   "class": "D3",
+   "seqs": [
+    200
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [
+    "B5",
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "POST /users: API rejected schema-compliant request",
+   "class": "D6",
+   "seqs": [
+    632
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "Stateful tests: Response violates schema",
+   "class": "D2",
+   "seqs": [
+    369,
+    1174,
+    1188,
+    1190,
+    1191,
+    1199,
+    1286,
+    1288,
+    1321,
+    1418,
+    1444,
+    1445,
+    1450,
+    1451,
+    1453,
+    1457,
+    1640,
+    1641,
+    1643,
+    1644,
+    1721,
+    1884,
+    1885,
+    1886,
+    1969,
+    1974,
+    1980,
+    1983,
+    1986,
+    1989,
+    2048,
+    2256,
+    2257
+   ],
+   "triggered": [
+    "B3",
+    "B5",
+    "B7"
+   ],
+   "credited": [
+    "B7"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 79.1,
+  "status_class_coverage": 82.1,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 77.0,
+ "server_requests": 2341
+}

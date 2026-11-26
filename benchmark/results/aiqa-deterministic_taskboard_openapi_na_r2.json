@@ -1,0 +1,62 @@
+{
+ "tool": "aiqa-deterministic",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 2,
+ "model": "",
+ "tests": 44,
+ "requests": 45,
+ "analysis_s": 0.01,
+ "generation_s": 0.0,
+ "execution_s": 0.04,
+ "total_s": 0.05,
+ "llm": {
+  "calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 5,
+  "text": 1
+ },
+ "rule_coverage": 100.0,
+ "outcomes": {
+  "test_issue": 1,
+  "passed": 5,
+  "blocked": 38
+ },
+ "test_categories": {
+  "happy_path": 9,
+  "missing_field": 4,
+  "invalid_type": 12,
+  "boundary": 4,
+  "not_found": 8,
+  "state": 7
+ },
+ "test_origins": {
+  "deterministic": 44
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 0,
+ "tp_reports": 0,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [],
+ "coverage": {
+  "path_coverage": 20.0,
+  "operation_coverage": 11.1,
+  "parameter_coverage": 11.1,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 3.8,
+  "status_class_coverage": 5.6,
+  "operations_total": 9,
+  "operations_covered": 1
+ },
+ "line_coverage": 26.5,
+ "server_requests": 46
+}

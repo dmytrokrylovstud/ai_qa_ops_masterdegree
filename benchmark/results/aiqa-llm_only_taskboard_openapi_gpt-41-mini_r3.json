@@ -1,0 +1,76 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 3,
+ "model": "gpt-4.1-mini",
+ "tests": 46,
+ "requests": 61,
+ "analysis_s": 0.01,
+ "generation_s": 7.75,
+ "execution_s": 0.07,
+ "total_s": 7.83,
+ "llm": {
+  "calls": 9,
+  "prompt_tokens": 6159,
+  "completion_tokens": 5021,
+  "total_tokens": 11180,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 5,
+  "text": 1
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "test_issue": 13,
+  "passed": 31,
+  "D6": 2
+ },
+ "test_categories": {
+  "happy_path": 9,
+  "missing_field": 7,
+  "invalid_type": 9,
+  "business_rule": 3,
+  "boundary": 10,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 46
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 1,
+ "tp_reports": 0,
+ "fp_reports": 1,
+ "consequence_reports": 0,
+ "precision": 0.0,
+ "report_details": [
+  {
+   "key": "D6 DELETE /tasks/{taskId}: Невірний тип параметра taskId (рядок замість числа)",
+   "class": "D6",
+   "seqs": [
+    "19",
+    "21",
+    "53",
+    "54"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 38.5,
+  "status_class_coverage": 50.0,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 47.0,
+ "server_requests": 62
+}

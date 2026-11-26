@@ -1,0 +1,100 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "tests": 45,
+ "requests": 63,
+ "analysis_s": 0.01,
+ "generation_s": 7.55,
+ "execution_s": 0.08,
+ "total_s": 7.64,
+ "llm": {
+  "calls": 9,
+  "prompt_tokens": 6159,
+  "completion_tokens": 4794,
+  "total_tokens": 10953,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 5,
+  "text": 1
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "test_issue": 13,
+  "passed": 27,
+  "D6": 5
+ },
+ "test_categories": {
+  "happy_path": 10,
+  "missing_field": 5,
+  "invalid_type": 10,
+  "business_rule": 2,
+  "boundary": 10,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 45
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 3,
+ "tp_reports": 0,
+ "fp_reports": 3,
+ "consequence_reports": 0,
+ "precision": 0.0,
+ "report_details": [
+  {
+   "key": "D6 DELETE /projects/{projectId}: Невірний тип параметра projectId (рядок замість цілого)",
+   "class": "D6",
+   "seqs": [
+    "15",
+    "52"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 DELETE /tasks/{taskId}: Некоректний тип параметра taskId",
+   "class": "D6",
+   "seqs": [
+    "19",
+    "21",
+    "54",
+    "55"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 GET /projects/{projectId}/stats: Відсутній параметр projectId у шляху",
+   "class": "D6",
+   "seqs": [
+    "38",
+    "39",
+    "62",
+    "63"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 42.3,
+  "status_class_coverage": 50.0,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 46.4,
+ "server_requests": 64
+}

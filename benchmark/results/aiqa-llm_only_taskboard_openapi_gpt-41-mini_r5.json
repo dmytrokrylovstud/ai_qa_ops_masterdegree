@@ -1,0 +1,85 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 5,
+ "model": "gpt-4.1-mini",
+ "tests": 47,
+ "requests": 62,
+ "analysis_s": 0.01,
+ "generation_s": 7.96,
+ "execution_s": 0.05,
+ "total_s": 8.03,
+ "llm": {
+  "calls": 9,
+  "prompt_tokens": 6159,
+  "completion_tokens": 4984,
+  "total_tokens": 11143,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 5,
+  "text": 1
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "test_issue": 13,
+  "passed": 32,
+  "D6": 2
+ },
+ "test_categories": {
+  "happy_path": 10,
+  "missing_field": 7,
+  "invalid_type": 10,
+  "business_rule": 2,
+  "boundary": 10,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 47
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 2,
+ "tp_reports": 0,
+ "fp_reports": 2,
+ "consequence_reports": 0,
+ "precision": 0.0,
+ "report_details": [
+  {
+   "key": "D6 DELETE /projects/{projectId}: Некоректний тип projectId (рядок замість числа)",
+   "class": "D6",
+   "seqs": [
+    "16",
+    "53"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 GET /tasks/{taskId}: Отримання задачі з нечисловим ID",
+   "class": "D6",
+   "seqs": [
+    "46",
+    "63"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 38.5,
+  "status_class_coverage": 50.0,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 46.4,
+ "server_requests": 63
+}

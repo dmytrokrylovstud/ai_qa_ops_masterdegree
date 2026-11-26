@@ -1,0 +1,60 @@
+{
+ "tool": "aiqa-deterministic",
+ "api": "taskboard",
+ "scenario": "postman",
+ "run": 3,
+ "model": "",
+ "tests": 37,
+ "requests": 37,
+ "analysis_s": 0.0,
+ "generation_s": 0.0,
+ "execution_s": 0.03,
+ "total_s": 0.04,
+ "llm": {
+  "calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 1,
+  "text": 1
+ },
+ "rule_coverage": 100.0,
+ "outcomes": {
+  "passed": 4,
+  "blocked": 33
+ },
+ "test_categories": {
+  "happy_path": 9,
+  "invalid_type": 9,
+  "boundary": 4,
+  "not_found": 8,
+  "state": 7
+ },
+ "test_origins": {
+  "deterministic": 37
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 0,
+ "tp_reports": 0,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [],
+ "coverage": {
+  "path_coverage": 20.0,
+  "operation_coverage": 11.1,
+  "parameter_coverage": 11.1,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 11.5,
+  "status_class_coverage": 11.1,
+  "operations_total": 9,
+  "operations_covered": 1
+ },
+ "line_coverage": 30.4,
+ "server_requests": 38
+}

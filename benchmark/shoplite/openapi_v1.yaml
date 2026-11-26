@@ -1,0 +1,499 @@
+openapi: 3.0.3
+info:
+  title: ShopLite
+  version: 1.0.0
+  description: Business rules are described in docs/shoplite.md.
+servers:
+- url: http://127.0.0.1:8101
+paths:
+  /products:
+    get:
+      operationId: listProducts
+      summary: List products
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+      - name: category
+        in: query
+        schema:
+          $ref: '#/components/schemas/Category'
+      responses:
+        '200':
+          description: Page of products
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - total
+                - pages
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+                  total:
+                    type: integer
+                  pages:
+                    type: integer
+        '400': &id001
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createProduct
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400': *id001
+  /products/{productId}:
+    get:
+      operationId: getProduct
+      parameters:
+      - &id002
+        name: productId
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400': *id001
+        '404': &id003
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      operationId: updateProduct
+      parameters:
+      - *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400': *id001
+        '404': *id003
+    delete:
+      operationId: deleteProduct
+      parameters:
+      - *id002
+      responses:
+        '204':
+          description: Deleted
+        '400': *id001
+        '404': *id003
+  /users:
+    post:
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400': *id001
+        '409': &id004
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422': &id005
+          description: Business rule violated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /users/{userId}:
+    get:
+      operationId: getUser
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400': *id001
+        '404': *id003
+  /carts:
+    post:
+      operationId: createCart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - user_id
+              properties:
+                user_id:
+                  type: integer
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400': *id001
+        '404': *id003
+  /carts/{cartId}:
+    get:
+      operationId: getCart
+      parameters:
+      - name: cartId
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Cart
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400': *id001
+        '404': *id003
+    delete:
+      operationId: deleteCart
+      parameters:
+      - name: cartId
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: Deleted
+        '400': *id001
+        '404': *id003
+  /carts/{cartId}/items:
+    post:
+      operationId: addCartItem
+      parameters:
+      - name: cartId
+        in: path
+        required: true
+        schema:
+          type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - product_id
+              - quantity
+              properties:
+                product_id:
+                  type: integer
+                quantity:
+                  type: integer
+                  minimum: 1
+                  example: 2
+      responses:
+        '201':
+          description: Item added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400': *id001
+        '404': *id003
+        '409': *id004
+  /orders:
+    post:
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - cart_id
+              - shipping
+              properties:
+                cart_id:
+                  type: integer
+                shipping:
+                  type: string
+                  enum:
+                  - standard
+                  - express
+                promo_code:
+                  type: string
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400': *id001
+        '404': *id003
+        '409': *id004
+        '422': *id005
+    get:
+      operationId: listOrders
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - new
+          - paid
+          - shipped
+          - cancelled
+      responses:
+        '200':
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - total
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Order'
+                  total:
+                    type: integer
+        '400': *id001
+  /orders/{orderId}:
+    get:
+      operationId: getOrder
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400': *id001
+        '404': *id003
+components:
+  schemas:
+    Category:
+      type: string
+      enum:
+      - books
+      - electronics
+      - toys
+    ProductInput:
+      type: object
+      required:
+      - name
+      - price
+      - category
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: Kobzar
+        price:
+          type: number
+          minimum: 0
+          example: 250.0
+        category:
+          $ref: '#/components/schemas/Category'
+        stock:
+          type: integer
+          minimum: 0
+          example: 100
+          description: Units available in the warehouse.
+    Product:
+      type: object
+      required:
+      - id
+      - name
+      - price
+      - category
+      - stock
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          example: Kobzar
+        price:
+          type: number
+          minimum: 0
+          example: 250.0
+        category:
+          $ref: '#/components/schemas/Category'
+        stock:
+          type: integer
+          minimum: 0
+          example: 100
+          description: Units available in the warehouse.
+        id:
+          type: integer
+    UserInput:
+      type: object
+      required:
+      - username
+      - email
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 20
+        email:
+          type: string
+          format: email
+        age:
+          type: integer
+          example: 30
+    User:
+      type: object
+      required:
+      - id
+      - username
+      - email
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 20
+        email:
+          type: string
+          format: email
+        age:
+          type: integer
+          nullable: true
+        id:
+          type: integer
+    Cart:
+      type: object
+      required:
+      - id
+      - user_id
+      - items
+      - total
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        total:
+          type: number
+        items:
+          type: array
+          items:
+            type: object
+            required:
+            - product_id
+            - quantity
+            - price
+            properties:
+              product_id:
+                type: integer
+              quantity:
+                type: integer
+              price:
+                type: number
+    Order:
+      type: object
+      required:
+      - id
+      - cart_id
+      - status
+      - total
+      - shipping
+      properties:
+        id:
+          type: integer
+        cart_id:
+          type: integer
+        status:
+          type: string
+          enum:
+          - new
+          - paid
+          - shipped
+          - cancelled
+        total:
+          type: number
+        shipping:
+          type: string
+          enum:
+          - standard
+          - express
+        promo_code:
+          type: string
+          nullable: true
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string

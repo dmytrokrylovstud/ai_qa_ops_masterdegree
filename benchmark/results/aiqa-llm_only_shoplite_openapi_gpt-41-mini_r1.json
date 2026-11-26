@@ -1,0 +1,157 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "tests": 74,
+ "requests": 96,
+ "analysis_s": 0.02,
+ "generation_s": 11.9,
+ "execution_s": 0.11,
+ "total_s": 12.02,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 12670,
+  "completion_tokens": 8246,
+  "total_tokens": 20916,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 31,
+  "text": 2
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "passed": 52,
+  "D3": 2,
+  "test_issue": 14,
+  "D4": 1,
+  "D2": 3,
+  "D1": 2
+ },
+ "test_categories": {
+  "happy_path": 17,
+  "missing_field": 10,
+  "invalid_type": 14,
+  "boundary": 19,
+  "enum": 2,
+  "format": 1,
+  "business_rule": 3,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 74
+ },
+ "detected": [
+  "B1",
+  "B2",
+  "B3",
+  "B5",
+  "B6"
+ ],
+ "ddr": 41.7,
+ "reports": 5,
+ "tp_reports": 4,
+ "fp_reports": 0,
+ "consequence_reports": 1,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /products: Від'ємне значення для поля price",
+   "class": "D3",
+   "seqs": [
+    "6",
+    "76"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 POST /users: Некоректний формат email",
+   "class": "D3",
+   "seqs": [
+    "15",
+    "80"
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [
+    "B5",
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: Конфлікт при створенні користувача з існуючим username",
+   "class": "D4",
+   "seqs": [
+    "18",
+    "81"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /products: Успішне отримання списку продуктів з валідними параметрами",
+   "class": "D2",
+   "seqs": [
+    "60",
+    "61",
+    "65",
+    "91",
+    "92",
+    "95"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "D1 GET /products: Параметр limit менший за мінімум",
+   "class": "D1",
+   "seqs": [
+    "62",
+    "63",
+    "93",
+    "94"
+   ],
+   "triggered": [
+    "B1",
+    "B2"
+   ],
+   "credited": [
+    "B1",
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 46.7,
+  "status_code_coverage": 60.5,
+  "status_class_coverage": 64.3,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 64.8,
+ "server_requests": 97
+}

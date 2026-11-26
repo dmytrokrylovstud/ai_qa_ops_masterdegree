@@ -1,0 +1,283 @@
+{
+ "tool": "aiqa-hybrid",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 2,
+ "model": "gpt-4o-mini",
+ "tests": 132,
+ "requests": 293,
+ "analysis_s": 5.13,
+ "generation_s": 9.92,
+ "execution_s": 0.37,
+ "total_s": 15.42,
+ "llm": {
+  "calls": 20,
+  "prompt_tokens": 30396,
+  "completion_tokens": 6208,
+  "total_tokens": 36604,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 36,
+  "text": 7
+ },
+ "rule_coverage": 86.2,
+ "outcomes": {
+  "passed": 98,
+  "D3": 3,
+  "review": 11,
+  "D4": 3,
+  "test_issue": 1,
+  "D5": 2,
+  "blocked": 6,
+  "D2": 5,
+  "D1": 3
+ },
+ "test_categories": {
+  "happy_path": 14,
+  "missing_field": 14,
+  "boundary": 36,
+  "enum": 5,
+  "invalid_type": 31,
+  "business_rule": 8,
+  "extra_field": 6,
+  "format": 1,
+  "state": 9,
+  "not_found": 8
+ },
+ "test_origins": {
+  "deterministic": 103,
+  "llm": 29
+ },
+ "detected": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B9"
+ ],
+ "ddr": 75.0,
+ "reports": 11,
+ "tp_reports": 10,
+ "fp_reports": 0,
+ "consequence_reports": 1,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /products: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "11",
+    "264"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 POST /users: body.email: некоректний формат",
+   "class": "D3",
+   "seqs": [
+    "265",
+    "38"
+   ],
+   "triggered": [
+    "B6"
+   ],
+   "credited": [
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: body.username: повторне створення з тим самим значенням",
+   "class": "D4",
+   "seqs": [
+    "266",
+    "267",
+    "39",
+    "40"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: Тест на допустимий формат email",
+   "class": "D4",
+   "seqs": [
+    "268",
+    "48"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 DELETE /carts/{cartId}: DELETE /carts/{cartId}: ресурс недоступний після видалення",
+   "class": "D5",
+   "seqs": [
+    "272",
+    "273",
+    "274",
+    "275",
+    "94",
+    "95",
+    "96",
+    "97"
+   ],
+   "triggered": [
+    "B9"
+   ],
+   "credited": [
+    "B9"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /carts/{cartId}/items: body.quantity = 11 (поза межею max)",
+   "class": "D4",
+   "seqs": [
+    "128",
+    "129",
+    "130",
+    "131",
+    "276",
+    "277",
+    "278",
+    "279"
+   ],
+   "triggered": [
+    "B8"
+   ],
+   "credited": [
+    "B8"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 PUT /products/{productId}: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "166",
+    "167",
+    "280",
+    "281"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 PUT /products/{productId}: PUT /products/{productId}: зміни зберігаються (update → read",
+   "class": "D5",
+   "seqs": [
+    "186",
+    "187",
+    "188",
+    "282",
+    "283",
+    "284"
+   ],
+   "triggered": [
+    "B4"
+   ],
+   "credited": [
+    "B4"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /users/{userId}: GET /users/{userId}: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "192",
+    "193",
+    "196",
+    "197",
+    "285",
+    "286",
+    "287",
+    "288"
+   ],
+   "triggered": [
+    "B7"
+   ],
+   "credited": [
+    "B7"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /products: GET /products: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "227",
+    "230",
+    "232",
+    "289",
+    "291",
+    "292"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "D1 GET /products: query.limit = 0 (поза межею min)",
+   "class": "D1",
+   "seqs": [
+    "229",
+    "234",
+    "237",
+    "290",
+    "293",
+    "294"
+   ],
+   "triggered": [
+    "B1",
+    "B2"
+   ],
+   "credited": [
+    "B1",
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 88.9,
+  "operation_coverage": 92.9,
+  "parameter_coverage": 96.6,
+  "parameter_value_coverage": 26.7,
+  "status_code_coverage": 76.7,
+  "status_class_coverage": 89.3,
+  "operations_total": 14,
+  "operations_covered": 13
+ },
+ "line_coverage": 83.4,
+ "server_requests": 294
+}

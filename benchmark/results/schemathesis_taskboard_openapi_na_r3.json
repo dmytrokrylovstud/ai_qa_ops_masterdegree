@@ -1,0 +1,85 @@
+{
+ "tool": "schemathesis",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 3,
+ "model": null,
+ "total_s": 4.62,
+ "generated_cases": 1014,
+ "unique_failures_reported": 6,
+ "exit_code": 1,
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 6,
+ "tp_reports": 0,
+ "fp_reports": 6,
+ "consequence_reports": 0,
+ "precision": 0.0,
+ "report_details": [
+  {
+   "key": "POST /projects: API rejected schema-compliant request",
+   "class": "D6",
+   "seqs": [
+    24,
+    168,
+    754,
+    957
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "GET /projects/{projectId}: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "DELETE /projects/{projectId}: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "GET /projects/{projectId}/stats: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "GET /tasks/{taskId}: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "DELETE /tasks/{taskId}: Undocumented HTTP status code",
+   "class": "D6",
+   "seqs": [],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 46.2,
+  "status_class_coverage": 50.0,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 47.0,
+ "server_requests": 1014
+}

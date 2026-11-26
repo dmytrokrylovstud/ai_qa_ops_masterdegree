@@ -1,0 +1,263 @@
+{
+ "tool": "aiqa-deterministic",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 1,
+ "model": "",
+ "tests": 101,
+ "requests": 231,
+ "analysis_s": 0.02,
+ "generation_s": 0.01,
+ "execution_s": 0.16,
+ "total_s": 0.19,
+ "llm": {
+  "calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 31,
+  "text": 2
+ },
+ "rule_coverage": 100.0,
+ "outcomes": {
+  "passed": 83,
+  "D3": 3,
+  "D4": 2,
+  "test_issue": 1,
+  "D5": 2,
+  "D2": 5,
+  "blocked": 3,
+  "D1": 2
+ },
+ "test_categories": {
+  "happy_path": 14,
+  "missing_field": 13,
+  "boundary": 30,
+  "enum": 5,
+  "invalid_type": 22,
+  "format": 1,
+  "business_rule": 1,
+  "not_found": 8,
+  "state": 7
+ },
+ "test_origins": {
+  "deterministic": 101
+ },
+ "detected": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B9"
+ ],
+ "ddr": 75.0,
+ "reports": 10,
+ "tp_reports": 9,
+ "fp_reports": 0,
+ "consequence_reports": 1,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /products: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "11",
+    "204"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 POST /users: body.email: некоректний формат",
+   "class": "D3",
+   "seqs": [
+    "205",
+    "33"
+   ],
+   "triggered": [
+    "B6"
+   ],
+   "credited": [
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: body.username: повторне створення з тим самим значенням",
+   "class": "D4",
+   "seqs": [
+    "206",
+    "207",
+    "34",
+    "35"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 DELETE /carts/{cartId}: DELETE /carts/{cartId}: ресурс недоступний після видалення",
+   "class": "D5",
+   "seqs": [
+    "211",
+    "212",
+    "213",
+    "214",
+    "74",
+    "75",
+    "76",
+    "77"
+   ],
+   "triggered": [
+    "B9"
+   ],
+   "credited": [
+    "B9"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /carts/{cartId}/items: body.quantity = 11 (поза межею max)",
+   "class": "D4",
+   "seqs": [
+    "102",
+    "103",
+    "104",
+    "105",
+    "215",
+    "216",
+    "217",
+    "218"
+   ],
+   "triggered": [
+    "B8"
+   ],
+   "credited": [
+    "B8"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 PUT /products/{productId}: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "136",
+    "137",
+    "219",
+    "220"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 PUT /products/{productId}: PUT /products/{productId}: зміни зберігаються (update → read",
+   "class": "D5",
+   "seqs": [
+    "156",
+    "157",
+    "158",
+    "221",
+    "222",
+    "223"
+   ],
+   "triggered": [
+    "B4"
+   ],
+   "credited": [
+    "B4"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /users/{userId}: GET /users/{userId}: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "159",
+    "160",
+    "163",
+    "164",
+    "224",
+    "225",
+    "226",
+    "227"
+   ],
+   "triggered": [
+    "B7"
+   ],
+   "credited": [
+    "B7"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /products: GET /products: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "179",
+    "182",
+    "184",
+    "228",
+    "230",
+    "231"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "D1 GET /products: query.limit = 0 (поза межею min)",
+   "class": "D1",
+   "seqs": [
+    "181",
+    "186",
+    "229",
+    "232"
+   ],
+   "triggered": [
+    "B1",
+    "B2"
+   ],
+   "credited": [
+    "B1",
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 88.9,
+  "operation_coverage": 92.9,
+  "parameter_coverage": 96.6,
+  "parameter_value_coverage": 20.0,
+  "status_code_coverage": 65.1,
+  "status_class_coverage": 89.3,
+  "operations_total": 14,
+  "operations_covered": 13
+ },
+ "line_coverage": 82.0,
+ "server_requests": 232
+}

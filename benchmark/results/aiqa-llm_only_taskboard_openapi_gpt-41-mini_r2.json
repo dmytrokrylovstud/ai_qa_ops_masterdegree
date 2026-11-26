@@ -1,0 +1,125 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "tests": 48,
+ "requests": 68,
+ "analysis_s": 0.01,
+ "generation_s": 7.78,
+ "execution_s": 0.08,
+ "total_s": 7.87,
+ "llm": {
+  "calls": 9,
+  "prompt_tokens": 6159,
+  "completion_tokens": 4979,
+  "total_tokens": 11138,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 5,
+  "text": 1
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "passed": 28,
+  "flaky": 1,
+  "D6": 8,
+  "test_issue": 11
+ },
+ "test_categories": {
+  "happy_path": 10,
+  "missing_field": 8,
+  "invalid_type": 9,
+  "business_rule": 3,
+  "boundary": 10,
+  "not_found": 8
+ },
+ "test_origins": {
+  "llm_legacy": 48
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 5,
+ "tp_reports": 0,
+ "fp_reports": 5,
+ "consequence_reports": 0,
+ "precision": 0.0,
+ "report_details": [
+  {
+   "key": "D6 POST /projects: Створення проекту з порожнім рядком у name",
+   "class": "D6",
+   "seqs": [
+    "51",
+    "6"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 DELETE /projects/{projectId}: Видалення проекту з нечисловим ID",
+   "class": "D6",
+   "seqs": [
+    "15",
+    "55"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 DELETE /tasks/{taskId}: Відсутній параметр taskId",
+   "class": "D6",
+   "seqs": [
+    "19",
+    "20",
+    "57",
+    "58"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 GET /projects/{projectId}: Відсутній параметр projectId",
+   "class": "D6",
+   "seqs": [
+    "29",
+    "30",
+    "62",
+    "63"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  },
+  {
+   "key": "D6 GET /projects/{projectId}/stats: Відсутній обов'язковий параметр projectId",
+   "class": "D6",
+   "seqs": [
+    "40",
+    "41",
+    "67",
+    "68"
+   ],
+   "triggered": [],
+   "credited": [],
+   "verdict": "FP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 53.8,
+  "status_class_coverage": 61.1,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 53.0,
+ "server_requests": 69
+}

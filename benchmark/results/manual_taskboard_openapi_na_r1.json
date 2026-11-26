@@ -1,0 +1,49 @@
+{
+ "tool": "manual",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 1,
+ "model": null,
+ "total_s": 0.39,
+ "tests": 14,
+ "detected": [
+  "T5"
+ ],
+ "ddr": 14.3,
+ "reports": 1,
+ "tp_reports": 1,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "test_reopen_done_task",
+   "class": null,
+   "seqs": [
+    "25",
+    "26",
+    "27",
+    "28"
+   ],
+   "triggered": [
+    "T5"
+   ],
+   "credited": [
+    "T5"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 83.3,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 46.2,
+  "status_class_coverage": 61.1,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 75.1,
+ "server_requests": 34
+}

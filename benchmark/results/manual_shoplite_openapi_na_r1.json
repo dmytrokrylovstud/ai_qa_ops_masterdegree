@@ -1,0 +1,66 @@
+{
+ "tool": "manual",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 1,
+ "model": null,
+ "total_s": 0.47,
+ "tests": 24,
+ "detected": [
+  "B5",
+  "B11"
+ ],
+ "ddr": 16.7,
+ "reports": 2,
+ "tp_reports": 2,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "test_create_user_duplicate_username",
+   "class": null,
+   "seqs": [
+    "16",
+    "17"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "test_create_order",
+   "class": null,
+   "seqs": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "triggered": [
+    "B11"
+   ],
+   "credited": [
+    "B11"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 96.6,
+  "parameter_value_coverage": 40.0,
+  "status_code_coverage": 46.5,
+  "status_class_coverage": 71.4,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 73.5,
+ "server_requests": 59
+}

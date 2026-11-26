@@ -1,0 +1,175 @@
+{
+ "tool": "aiqa-hybrid",
+ "api": "taskboard",
+ "scenario": "postman",
+ "run": 3,
+ "model": "gpt-4.1-mini",
+ "tests": 60,
+ "requests": 154,
+ "analysis_s": 4.41,
+ "generation_s": 5.56,
+ "execution_s": 0.14,
+ "total_s": 10.12,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 20238,
+  "completion_tokens": 4653,
+  "total_tokens": 24891,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 9,
+  "text": 9
+ },
+ "rule_coverage": 77.8,
+ "outcomes": {
+  "passed": 41,
+  "D4": 1,
+  "D1": 4,
+  "test_issue": 2,
+  "D5": 1,
+  "review": 9,
+  "D2": 2
+ },
+ "test_categories": {
+  "happy_path": 11,
+  "boundary": 16,
+  "format": 2,
+  "business_rule": 6,
+  "invalid_type": 9,
+  "not_found": 8,
+  "state": 7,
+  "enum": 1
+ },
+ "test_origins": {
+  "deterministic": 45,
+  "llm": 15
+ },
+ "detected": [
+  "T1",
+  "T2",
+  "T3",
+  "T6",
+  "T7"
+ ],
+ "ddr": 71.4,
+ "reports": 5,
+ "tp_reports": 5,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D4 POST /projects: body.key: 6 символ(ів) — поза межами шаблону ^[A-Z]{2,5}$",
+   "class": "D4",
+   "seqs": [
+    "133",
+    "4"
+   ],
+   "triggered": [
+    "T1"
+   ],
+   "credited": [
+    "T1"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 POST /projects/{projectId}/tasks: body.priority: невірний тип",
+   "class": "D1",
+   "seqs": [
+    "134",
+    "135",
+    "29",
+    "30"
+   ],
+   "triggered": [
+    "T2"
+   ],
+   "credited": [
+    "T2"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 DELETE /tasks/{taskId}: DELETE /tasks/{taskId}: ресурс недоступний після видалення",
+   "class": "D5",
+   "seqs": [
+    "142",
+    "143",
+    "144",
+    "145",
+    "57",
+    "58",
+    "59",
+    "60"
+   ],
+   "triggered": [
+    "T6"
+   ],
+   "credited": [
+    "T6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /projects/{projectId}/stats: GET /projects/{projectId}/stats: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "100",
+    "101",
+    "146",
+    "147",
+    "148",
+    "149",
+    "96",
+    "97"
+   ],
+   "triggered": [
+    "T7"
+   ],
+   "credited": [
+    "T7"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 GET /projects/{projectId}/tasks: query.status: значення поза enum",
+   "class": "D1",
+   "seqs": [
+    "108",
+    "109",
+    "114",
+    "115",
+    "116",
+    "117",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154",
+    "155"
+   ],
+   "triggered": [
+    "T3"
+   ],
+   "credited": [
+    "T3"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 83.3,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 84.6,
+  "status_class_coverage": 94.4,
+  "operations_total": 9,
+  "operations_covered": 9
+ },
+ "line_coverage": 88.4,
+ "server_requests": 155
+}

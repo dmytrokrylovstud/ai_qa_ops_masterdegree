@@ -1,0 +1,68 @@
+{
+ "tool": "aiqa-hybrid",
+ "api": "taskboard",
+ "scenario": "openapi",
+ "run": 1,
+ "model": "gpt-4o-mini",
+ "tests": 67,
+ "requests": 68,
+ "analysis_s": 6.32,
+ "generation_s": 6.58,
+ "execution_s": 0.08,
+ "total_s": 12.98,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 20154,
+  "completion_tokens": 4068,
+  "total_tokens": 24222,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 12,
+  "text": 8
+ },
+ "rule_coverage": 75.0,
+ "outcomes": {
+  "test_issue": 1,
+  "passed": 6,
+  "blocked": 58,
+  "review": 2
+ },
+ "test_categories": {
+  "happy_path": 9,
+  "missing_field": 4,
+  "business_rule": 6,
+  "invalid_type": 15,
+  "state": 8,
+  "extra_field": 6,
+  "boundary": 9,
+  "enum": 1,
+  "format": 1,
+  "not_found": 8
+ },
+ "test_origins": {
+  "deterministic": 48,
+  "llm": 19
+ },
+ "detected": [],
+ "ddr": 0.0,
+ "reports": 0,
+ "tp_reports": 0,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [],
+ "coverage": {
+  "path_coverage": 20.0,
+  "operation_coverage": 11.1,
+  "parameter_coverage": 11.1,
+  "parameter_value_coverage": 100.0,
+  "status_code_coverage": 3.8,
+  "status_class_coverage": 5.6,
+  "operations_total": 9,
+  "operations_covered": 1
+ },
+ "line_coverage": 26.5,
+ "server_requests": 69
+}

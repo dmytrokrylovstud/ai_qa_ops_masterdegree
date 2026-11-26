@@ -1,0 +1,118 @@
+{
+ "tool": "aiqa-llm_only",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 5,
+ "model": "gpt-4.1-mini",
+ "tests": 74,
+ "requests": 89,
+ "analysis_s": 0.02,
+ "generation_s": 47.21,
+ "execution_s": 0.07,
+ "total_s": 47.31,
+ "llm": {
+  "calls": 14,
+  "prompt_tokens": 12670,
+  "completion_tokens": 8043,
+  "total_tokens": 20713,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 31,
+  "text": 2
+ },
+ "rule_coverage": 0.0,
+ "outcomes": {
+  "passed": 59,
+  "test_issue": 12,
+  "D3": 1,
+  "D4": 1,
+  "D1": 1
+ },
+ "test_categories": {
+  "happy_path": 16,
+  "missing_field": 9,
+  "invalid_type": 14,
+  "boundary": 19,
+  "enum": 3,
+  "not_found": 9,
+  "format": 1,
+  "business_rule": 3
+ },
+ "test_origins": {
+  "llm_legacy": 74
+ },
+ "detected": [
+  "B2",
+  "B5",
+  "B6"
+ ],
+ "ddr": 25.0,
+ "reports": 3,
+ "tp_reports": 3,
+ "fp_reports": 0,
+ "consequence_reports": 0,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /users: Невірний формат поля email",
+   "class": "D3",
+   "seqs": [
+    "15",
+    "78"
+   ],
+   "triggered": [
+    "B5",
+    "B6"
+   ],
+   "credited": [
+    "B5",
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: Конфлікт при створенні користувача з існуючим username",
+   "class": "D4",
+   "seqs": [
+    "18",
+    "79"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D1 GET /products: Невалідне значення параметра category (не з enum)",
+   "class": "D1",
+   "seqs": [
+    "64",
+    "88"
+   ],
+   "triggered": [
+    "B2"
+   ],
+   "credited": [
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 46.7,
+  "status_code_coverage": 60.5,
+  "status_class_coverage": 64.3,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 64.0,
+ "server_requests": 90
+}

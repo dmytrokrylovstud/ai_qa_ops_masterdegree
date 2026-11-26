@@ -1,0 +1,328 @@
+{
+ "tool": "aiqa-hybrid",
+ "api": "shoplite",
+ "scenario": "openapi",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "tests": 135,
+ "requests": 342,
+ "analysis_s": 3.03,
+ "generation_s": 9.2,
+ "execution_s": 0.27,
+ "total_s": 12.51,
+ "llm": {
+  "calls": 20,
+  "prompt_tokens": 30479,
+  "completion_tokens": 8262,
+  "total_tokens": 38741,
+  "errors": 0
+ },
+ "llm_errors": [],
+ "rules": {
+  "total": 35,
+  "text": 6
+ },
+ "rule_coverage": 96.4,
+ "outcomes": {
+  "passed": 106,
+  "D3": 3,
+  "review": 11,
+  "D4": 2,
+  "D6": 1,
+  "D5": 2,
+  "test_issue": 1,
+  "D2": 7,
+  "D1": 2
+ },
+ "test_categories": {
+  "happy_path": 19,
+  "missing_field": 13,
+  "boundary": 50,
+  "enum": 5,
+  "invalid_type": 25,
+  "business_rule": 7,
+  "format": 1,
+  "not_found": 8,
+  "state": 7
+ },
+ "test_origins": {
+  "deterministic": 103,
+  "llm": 32
+ },
+ "detected": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B9",
+  "B11",
+  "B12"
+ ],
+ "ddr": 91.7,
+ "reports": 12,
+ "tp_reports": 11,
+ "fp_reports": 0,
+ "consequence_reports": 1,
+ "precision": 100.0,
+ "report_details": [
+  {
+   "key": "D3 POST /products: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "11",
+    "299"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 POST /users: body.email: некоректний формат",
+   "class": "D3",
+   "seqs": [
+    "300",
+    "43"
+   ],
+   "triggered": [
+    "B6"
+   ],
+   "credited": [
+    "B6"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /users: body.username: повторне створення з тим самим значенням",
+   "class": "D4",
+   "seqs": [
+    "301",
+    "302",
+    "44",
+    "45"
+   ],
+   "triggered": [
+    "B5"
+   ],
+   "credited": [
+    "B5"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D6 POST /orders: POST /orders: валідний запит (happy path)",
+   "class": "D6",
+   "seqs": [
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58"
+   ],
+   "triggered": [
+    "B11"
+   ],
+   "credited": [
+    "B11"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 DELETE /carts/{cartId}: DELETE /carts/{cartId}: ресурс недоступний після видалення",
+   "class": "D5",
+   "seqs": [
+    "110",
+    "111",
+    "112",
+    "113",
+    "308",
+    "309",
+    "310",
+    "311"
+   ],
+   "triggered": [
+    "B9"
+   ],
+   "credited": [
+    "B9"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D4 POST /carts/{cartId}/items: body.quantity = 11 (поза межею max)",
+   "class": "D4",
+   "seqs": [
+    "144",
+    "145",
+    "146",
+    "147",
+    "312",
+    "313",
+    "314",
+    "315"
+   ],
+   "triggered": [
+    "B8"
+   ],
+   "credited": [
+    "B8"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D3 PUT /products/{productId}: body.price = -0.01 (поза межею min)",
+   "class": "D3",
+   "seqs": [
+    "186",
+    "187",
+    "316",
+    "317"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [
+    "B3"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D5 PUT /products/{productId}: PUT /products/{productId}: зміни зберігаються (update → read",
+   "class": "D5",
+   "seqs": [
+    "206",
+    "207",
+    "208",
+    "318",
+    "319",
+    "320"
+   ],
+   "triggered": [
+    "B4"
+   ],
+   "credited": [
+    "B4"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /users/{userId}: GET /users/{userId}: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "215",
+    "216",
+    "219",
+    "220",
+    "323",
+    "324",
+    "325",
+    "326"
+   ],
+   "triggered": [
+    "B7"
+   ],
+   "credited": [
+    "B7"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /orders/{orderId}: GET /orders/{orderId}: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "243",
+    "244",
+    "245",
+    "246",
+    "247",
+    "248",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336",
+    "337",
+    "338"
+   ],
+   "triggered": [
+    "B11",
+    "B12"
+   ],
+   "credited": [
+    "B12"
+   ],
+   "verdict": "TP"
+  },
+  {
+   "key": "D2 GET /products: GET /products: валідний запит (happy path)",
+   "class": "D2",
+   "seqs": [
+    "261",
+    "264",
+    "266",
+    "339",
+    "341",
+    "342"
+   ],
+   "triggered": [
+    "B3"
+   ],
+   "credited": [],
+   "verdict": "consequence"
+  },
+  {
+   "key": "D1 GET /products: query.limit = 0 (поза межею min)",
+   "class": "D1",
+   "seqs": [
+    "263",
+    "268",
+    "340",
+    "343"
+   ],
+   "triggered": [
+    "B1",
+    "B2"
+   ],
+   "credited": [
+    "B1",
+    "B2"
+   ],
+   "verdict": "TP"
+  }
+ ],
+ "coverage": {
+  "path_coverage": 100.0,
+  "operation_coverage": 100.0,
+  "parameter_coverage": 100.0,
+  "parameter_value_coverage": 46.7,
+  "status_code_coverage": 79.1,
+  "status_class_coverage": 100.0,
+  "operations_total": 14,
+  "operations_covered": 14
+ },
+ "line_coverage": 89.0,
+ "server_requests": 343
+}
